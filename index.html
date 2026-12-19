@@ -8,6 +8,7 @@
 <meta name="description" content="Amiruddin Saddam — Senior Backend Engineer with 8+ years building REST API backends and enterprise web applications in Go, PHP, MySQL and PostgreSQL.">
 <meta property="og:title" content="Amiruddin Saddam — Senior Backend Engineer">
 <meta property="og:description" content="Go & PostgreSQL backend engineer. Warehouse management, financial services, enterprise web apps.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffc928'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='32' fill='%230b2a8a'%3EAS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -651,6 +652,7 @@ footer small.c{color:#c3d0ff;font-size:13px}
     $("#progress").style.width = (p * 100) + "%";
     let on = null;
     navLinks.forEach(a => { const s = $(a.getAttribute("href")); if (s && s.getBoundingClientRect().top < 140) on = a; });
+    if (h.scrollTop + h.clientHeight >= h.scrollHeight - 4) on = navLinks[navLinks.length - 1];
     navLinks.forEach(a => a.classList.toggle("on", a === on));
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
