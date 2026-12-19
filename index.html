@@ -63,7 +63,7 @@ nav a:hover,nav a.on{background:rgba(255,255,255,.12);color:#fff}
       <a href="#contact">Contact</a>
     </nav>
     <button class="btn w" id="themeBtn" type="button" aria-label="Switch to dark mode" style="min-width:46px;padding:0 12px"></button>
-    <button class="btn y" id="printBtn" type="button" style="gap:5px"><span class="dl">Download</span>CV (PDF)</button>
+    <a class="btn y" id="printBtn" href="Amiruddin-Saddam-CV.pdf" download="Amiruddin-Saddam-CV.pdf" style="gap:5px"><span class="dl">Download</span>CV (PDF)</a>
   </div>
 </header>
 
@@ -748,19 +748,12 @@ footer small.c{color:#c3d0ff;font-size:13px}
   mq.addEventListener("change", paintTheme);
   paintTheme();
 
-  let printed = false;
-  addEventListener("beforeprint", () => { printed = true; });
   const toast = msg => {
     let t = $("#toast");
     if (!t) { t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
     t.textContent = msg; t.classList.add("on");
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 5000);
   };
-  $("#printBtn").addEventListener("click", () => {
-    printed = false;
-    try { window.print(); } catch (e) {}
-    setTimeout(() => { if (!printed) toast("Printing is blocked in this preview. On the live site this button opens Save as PDF."); }, 600);
-  });
 }
 </script>
 </body>
