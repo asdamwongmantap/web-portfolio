@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--blue:#1d4ed8;--deep:light-dark(#0b2a8a,#0a1f66);--yellow:#ffc928;--yellow-ink:#2a2000;--bg:light-dark(#ffffff,#08102e);--ink:light-dark(#0d1633,#e9eeff);--soft:light-dark(#4b5675,#a9b4d6);--rule:light-dark(#dfe5f3,#1f2b5c);--tint:light-dark(#f1f5ff,#0f1a45);--card:light-dark(#ffffff,#0d1740)}
+:root{color-scheme:light;--blue:#1d4ed8;--deep:light-dark(#0b2a8a,#0a1f66);--yellow:#ffc928;--yellow-ink:#2a2000;--bg:light-dark(#ffffff,#08102e);--ink:light-dark(#0d1633,#e9eeff);--soft:light-dark(#4b5675,#a9b4d6);--rule:light-dark(#dfe5f3,#1f2b5c);--tint:light-dark(#f1f5ff,#0f1a45);--card:light-dark(#ffffff,#0d1740)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
@@ -740,12 +740,11 @@ footer small.c{color:#c3d0ff;font-size:13px}
   });
 
   /* ---------- light / dark ---------- */
-  const rootEl = document.documentElement, themeBtn = $("#themeBtn"), mq = matchMedia("(prefers-color-scheme: dark)");
-  const isDark = () => rootEl.dataset.theme ? rootEl.dataset.theme === "dark" : mq.matches;
+  const rootEl = document.documentElement, themeBtn = $("#themeBtn");
+  const isDark = () => rootEl.dataset.theme === "dark";
   const paintTheme = () => { const d = isDark(); themeBtn.textContent = d ? "☀" : "☾"; themeBtn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); };
   try { const t = localStorage.getItem("theme"); if (t) rootEl.dataset.theme = t; } catch (e) {}
   themeBtn.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; rootEl.dataset.theme = t; try { localStorage.setItem("theme", t); } catch (e) {} paintTheme(); });
-  mq.addEventListener("change", paintTheme);
   paintTheme();
 
   const toast = msg => {
